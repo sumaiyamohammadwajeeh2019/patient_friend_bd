@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>রোগী বন্ধু</title>
+<meta name="description" content="রোগী বন্ধু - প্রেসক্রিপশন ছবি থেকে পড়া, রিপোর্ট বাংলায় বুঝিয়ে দেওয়া। বানিয়েছেন আলফা এজেন্টিক ইঞ্জিনিয়ার্স।">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0ea5e9">
+<link rel="icon" href="logo.png">
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+<style>
+*{box-sizing:border-box;font-family:Arial}
+body{margin:0;padding:15px;min-height:100vh;overflow-x:hidden;background:linear-gradient(135deg,#0ea5e9,#7c3aed,#db2777,#f59e0b);background-size:400% 400%;animation:grad 12s ease infinite}
+@keyframes grad{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.bubble{position:fixed;border-radius:50%;background:rgba(255,255,255,.25);border:1px solid rgba(255,255,255,.4);animation:float 8s ease-in-out infinite;z-index:0;pointer-events:none}
+@keyframes float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-30px) scale(1.1)}}
+.b1{width:90px;height:90px;left:5%;top:10%}.b2{width:60px;height:60px;right:8%;top:20%;animation-delay:1s}.b3{width:120px;height:120px;left:15%;bottom:10%;animation-delay:2s}.b4{width:50px;height:50px;right:20%;bottom:25%;animation-delay:.5s}.b5{width:70px;height:70px;left:45%;top:5%;animation-delay:1.5s}.b6{width:40px;height:40px;right:40%;bottom:5%;animation-delay:2.5s}
+.box{position:relative;z-index:1;max-width:580px;margin:auto;background:rgba(255,255,255,.72);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);padding:20px;border-radius:28px;box-shadow:0 20px 50px rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.6)}
+.logo-wrap{text-align:center}.logo-wrap img{width:110px;height:110px;border-radius:30px;object-fit:cover;border:3px solid #fff;box-shadow:0 10px 25px rgba(0,0,0,.2)}
+h1{text-align:center;color:#0c4a6e;margin:8px 0 5px;font-size:26px}p{text-align:center;color:#475569;font-size:14px;margin:0}
+.tabs{display:flex;gap:8px;margin-top:15px}.tabs button{flex:1;padding:12px;border:none;border-radius:16px;font-weight:bold;cursor:pointer;font-size:14px;background:rgba(255,255,255,.7);color:#475569}.tabs button.active{background:linear-gradient(135deg,#0ea5e9,#7c3aed);color:#fff}
+label{font-weight:bold;font-size:14px;margin-top:12px;display:block;color:#0c4a6e}input{width:100%;padding:12px;margin-top:5px;border:1px solid rgba(255,255,255,.8);border-radius:14px;font-size:15px;background:rgba(255,255,255,.85);outline:none}
+button.main{width:100%;padding:14px;border:none;border-radius:16px;font-size:16px;font-weight:bold;margin-top:12px;cursor:pointer;color:#fff;background:linear-gradient(135deg,#0ea5e9,#0284c7);box-shadow:0 8px 20px rgba(14,165,233,.35)}
+button.green{background:linear-gradient(135deg,#22c55e,#16a34a)}button.pink{background:linear-gradient(135deg,#ec4899,#db2777)}button.orange{background:linear-gradient(135deg,#f59e0b,#ea580c)}button.red{background:#dc2626}
+.card{background:rgba(255,255,255,.75);padding:15px;border-radius:18px;margin-top:12px;border:1px solid rgba(255,255,255,.7);cursor:pointer}.card.done{background:rgba(240,253,244,.85)}.card b{color:#0c4a6e}.card span{color:#64748b;font-size:13px}
+.file-label{display:block;background:linear-gradient(135deg,#7c3aed,#a855f7);color:#fff;text-align:center;padding:14px;border-radius:16px;margin-top:12px;font-weight:bold;cursor:pointer}.file-label input{display:none}.file-label.teal{background:linear-gradient(135deg,#0d9488,#14b8a6)}
+.ocr-box{background:rgba(255,255,255,.85);padding:12px;border-radius:14px;margin-top:10px;font-size:13px;white-space:pre-wrap;border:1px solid #ddd;max-height:180px;overflow:auto}
+.warning{background:rgba(255,251,235,.85);border:1px solid #f59e0b;padding:12px;border-radius:14px;font-size:12px;color:#92400e;margin-top:15px;line-height:1.6}
+.footer{text-align:center;margin-top:20px;padding-top:15px;border-top:1px solid rgba(255,255,255,.7);font-size:13px;color:#475569}.footer b{color:#0ea5e9}.hidden{display:none}.result-box{padding:12px;border-radius:14px;margin-top:10px;font-size:14px;line-height:1.6;background:rgba(255,255,255,.85)}
+.ad-box{background:rgba(255,255,255,.6);border:1px dashed #cbd5e1;text-align:center;padding:10px;border-radius:14px;margin-top:15px;font-size:12px;color:#94a3b8;min-height:90px}
+.install-btn{background:#111827 !important}.compare-box{background:rgba(224,242,254,.9);border:1px solid #0ea5e9;padding:12px;border-radius:14px;margin-top:12px;font-size:14px;line-height:1.6}.safe-box{background:rgba(255,251,235,.9);border:1px solid #f59e0b;padding:12px;border-radius:14px;margin-top:12px;font-size:13px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="bubble b1"></div><div class="bubble b2"></div><div class="bubble b3"></div><div class="bubble b4"></div><div class="bubble b5"></div><div class="bubble b6"></div>
+<div class="box">
+<div class="logo-wrap"><img src="logo.png" alt="রোগী বন্ধু লোগো"></div>
+<h1>🫧 রোগী বন্ধু</h1>
+<p>প্রেসক্রিপশন হারাবে না, রিপোর্ট বুঝিয়ে দিবে - সম্পূর্ণ বাংলা</p>
+<button class="main install-btn" id="installBtn" style="display:none" onclick="installApp()">📱 অ্যাপ ইনস্টল করেন</button>
+<div class="tabs">
+<button id="tab1" class="active" onclick="showTab('pres')">💊 প্রেসক্রিপশন</button>
+<button id="tab2" onclick="showTab('report')">🧪 রিপোর্ট</button>
+<button id="tab3" onclick="showTab('family')">👨‍👩‍👧 পরিবার</button>
+</div>
+<div id="loginScreen">
+<label>আপনার নাম</label><input id="name" placeholder="যেমন: সুমাইয়া">
+<label>ফোন নম্বর</label><input id="phone" placeholder="০১XXXXXXXXX">
+<label>পাসওয়ার্ড</label><input id="password" type="password" placeholder="পাসওয়ার্ড লিখুন">
+<button class="main" onclick="doLogin()">লগইন করুন</button>
+<button class="main green" onclick="doRegister()">নতুন অ্যাকাউন্ট খুলুন</button>
+</div>
+<div id="homeScreen" class="hidden">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px"><span id="welcome" style="font-weight:bold"></span><button onclick="doLogout()" style="width:auto;padding:8px 12px;background:#dc2626;color:#fff;border:none;border-radius:10px;font-size:12px;font-weight:bold">লগআউট</button></div>
+<div class="ad-box"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXX" data-ad-slot="1234567890" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>বিজ্ঞাপন</div>
+<div id="tabPres">
+<label class="file-label">📷 প্রেসক্রিপশনের ছবি তুলুন - আমি পড়ে দিবো<input type="file" accept="image/*" capture="camera" onchange="scanPrescription(event)"></label>
+<div id="ocrStatus" style="text-align:center;font-size:13px;color:#7c3aed;margin-top:8px"></div>
+<div id="ocrBox" class="ocr-box hidden"></div>
+<div id="safeBox" class="safe-box hidden"></div>
+<label>ঔষধ - যেমন: নাপা ৫০০</label><input id="medicine" placeholder="ঔষধের নাম লিখুন">
+<button class="main" onclick="addMedicine()">ঔষধ যোগ করুন</button>
+<button class="main orange" onclick="speakAll()">🔊 মুখে বলে দিবে - পড়তে পারে না যাদের জন্য</button>
+<label>ঔষধের নাম লিখে দাম দেখুন</label><input id="priceCheck" placeholder="যেমন: নাপা ৫০০">
+<button class="main green" onclick="checkPrice()">💰 আনুমানিক দাম + নকল চেক করুন</button>
+<div id="priceResult"></div>
+<label>কয়টায় খাবেন? রিমাইন্ডার লাগান</label><input id="remTime" type="time">
+<button class="main pink" onclick="setReminder()">⏰ রিমাইন্ডার লাগান</button>
+<div style="font-weight:bold;margin-top:18px;font-size:16px">💊 আমার ঔষধ - ফোনে সেভ ✅ (<span id="medCount">0</span> টা)</div>
+<div id="list"></div>
+</div>
+<div id="tabReport" class="hidden">
+<label class="file-label teal">🧪 টেস্ট রিপোর্টের ছবি তুলুন - বাংলায় বুঝিয়ে দিবো<input type="file" accept="image/*" capture="camera" onchange="scanReport(event)"></label>
+<div id="reportStatus" style="text-align:center;font-size:13px;color:#0d9488;margin-top:8px"></div>
+<div id="reportBox" class="ocr-box hidden"></div>
+<div id="reportExplain" class="hidden"></div>
+<label>নিজে মান লিখে দেখুন</label><input id="testName" placeholder="টেস্টের নাম - এইচবি / সুগার / ক্রিয়েটিনিন">
+<input id="testValue" type="number" placeholder="আপনার মান - যেমন: ৯.২">
+<button class="main green" onclick="checkReportValue()">রিপোর্ট বুঝিয়ে দাও</button>
+<div id="manualResult"></div>
+<div id="compareBox" class="compare-box hidden"></div>
+<button class="main orange" onclick="speakReport()">🔊 রিপোর্ট মুখে বলে দিবে</button>
+<div style="font-weight:bold;margin-top:18px;font-size:16px">🧪 আমার রিপোর্টের ইতিহাস + তুলনা</div>
+<div id="reportList"></div>
+</div>
+<div id="tabFamily" class="hidden">
+<label>পরিবারের ফোন নম্বর</label><input id="familyPhone" placeholder="মা / বাবা / স্ত্রী এর নম্বর">
+<label>সম্পর্ক</label><input id="familyRelation" placeholder="মা" value="মা">
+<button class="main pink" onclick="addFamily()">পরিবার যোগ করুন</button>
+<div id="familyList" style="font-size:13px;color:#666;margin-top:8px"></div>
+</div>
+</div>
+<div class="ad-box" style="margin-top:20px"><ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXX" data-ad-slot="0987654321" data-ad-format="auto" data-full-width-responsive="true"></ins><script>(adsbygoogle=window.adsbygoogle||[]).push({});</script>বিজ্ঞাপন</div>
+<div class="warning">⚠️ সতর্কতা: এই অ্যাপ শুধু মনে করিয়ে দেওয়া ও বুঝিয়ে দেওয়ার জন্য। AI ডাক্তারের হাতের লেখা ভুল পড়তে পারে। ঔষধ খাওয়ার আগে ডাক্তারের কাছ থেকে নিশ্চিত হয়ে নিন। দাম আনুমানিক, আসল দাম প্যাকেটের MRP তে দেখেন। ডাক্তারের পরামর্শ ছাড়া ঔষধ খাবেন না।</div>
+<div class="footer"><span>বানিয়েছেন</span><br><b>আলফা এজেন্টিক ইঞ্জিনিয়ার্স</b><br>রোগী বন্ধু © ২০২৬<br><a href="privacy.html" style="color:#0ea5e9;text-decoration:none">গোপনীয়তা নীতি</a></div>
+</div>
+<script>
+let currentUser=null, medicines=[], reports=[], families=[], deferredPrompt=null, medicineDB=[];
+fetch('medicine.json').then(r=>r.json()).then(d=>{ medicineDB=d; }).catch(()=>{ medicineDB=[]; });
+window.addEventListener('beforeinstallprompt',(e)=>{ e.preventDefault(); deferredPrompt=e; document.getElementById('installBtn').style.display='block'; });
+function installApp(){ if(deferredPrompt){ deferredPrompt.prompt(); deferredPrompt.userChoice.then(()=>{ deferredPrompt=null; document.getElementById('installBtn').style.display='none'; }); } }
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js'); }
+function showTab(t){ document.getElementById('tab1').classList.toggle('active',t=='pres'); document.getElementById('tab2').classList.toggle('active',t=='report'); document.getElementById('tab3').classList.toggle('active',t=='family'); document.getElementById('tabPres').classList.toggle('hidden',t!='pres'); document.getElementById('tabReport').classList.toggle('hidden',t!='report'); document.getElementById('tabFamily').classList.toggle('hidden',t!='family'); }
+function loadData(){ medicines=JSON.parse(localStorage.getItem('pf_meds_'+currentUser.phone)||'[]'); reports=JSON.parse(localStorage.getItem('pf_reports_'+currentUser.phone)||'[]'); families=JSON.parse(localStorage.getItem('pf_fam_'+currentUser.phone)||'[]'); render(); renderReports(); }
+function saveData(){ if(!currentUser) return; localStorage.setItem('pf_meds_'+currentUser.phone, JSON.stringify(medicines)); localStorage.setItem('pf_reports_'+currentUser.phone, JSON.stringify(reports)); localStorage.setItem('pf_fam_'+currentUser.phone, JSON.stringify(families)); }
+function doRegister(){ let n=document.getElementById('name').value.trim(), ph=document.getElementById('phone').value.trim(), pw=document.getElementById('password').value.trim(); if(!n||!ph||!pw){ alert('সব ঘর পূরণ করেন'); return; } let users=JSON.parse(localStorage.getItem('pf_users')||'[]'); if(users.find(u=>u.phone==ph)){ alert('এই নম্বর দিয়ে আগে রেজিস্টার আছে'); return; } users.push({name:n,phone:ph,password:pw}); localStorage.setItem('pf_users',JSON.stringify(users)); currentUser={name:n,phone:ph}; localStorage.setItem('pf_current',JSON.stringify(currentUser)); showHome(); }
+function doLogin(){ let ph=document.getElementById('phone').value.trim(), pw=document.getElementById('password').value.trim(); let users=JSON.parse(localStorage.getItem('pf_users')||'[]'); let u=users.find(x=>x.phone==ph && x.password==pw); if(!u){ alert('ফোন / পাসওয়ার্ড ভুল'); return; } currentUser=u; localStorage.setItem('pf_current',JSON.stringify(currentUser)); showHome(); }
+function doLogout(){ localStorage.removeItem('pf_current'); currentUser=null; document.getElementById('loginScreen').classList.remove('hidden'); document.getElementById('homeScreen').classList.add('hidden'); }
+function showHome(){ document.getElementById('loginScreen').classList.add('hidden'); document.getElementById('homeScreen').classList.remove('hidden'); document.getElementById('welcome').innerText='👋 '+currentUser.name+' ('+currentUser.phone+')'; loadData(); }
+function addMedicine(){ let m=document.getElementById('medicine').value.trim(); if(!m){ alert('ঔষধের নাম লিখুন'); return; } medicines.push({name:m, time:'সকালে ১ টা - খাওয়ার পরে', done:false, owner: currentUser.phone}); document.getElementById('medicine').value=''; saveData(); render(); }
+function toggleDone(i){ medicines[i].done=!medicines[i].done; saveData(); render(); }
+function render(){ document.getElementById('medCount').innerText=medicines.length; let html=''; medicines.forEach((m,i)=>{ html+=`<div class="card ${m.done?'done':''}" onclick="toggleDone(${i})"><b>${m.done?'✅ ':'💊 '}${m.name}</b><br><span>${m.time} | ${m.owner}</span><br><span style="color:#dc2626;font-size:12px">⚠️ ঔষধ খাওয়ার আগে ডাক্তারের কাছ থেকে নিশ্চিত হয়ে নিন</span><br><span style="color:#16a34a;font-size:12px">${m.done?'খাওয়া হয়ে গেছে ✅':'খাওয়ার বাকি ⏰ - চাপ দিয়ে শেষ করেন'}</span></div>`; }); if(!medicines.length) html='<p style="color:#999;font-size:13px">এখনো কোনো ঔষধ নাই।</p>'; document.getElementById('list').innerHTML=html; document.getElementById('familyList').innerHTML = families.length? 'পরিবার: '+families.map(f=>f.relation+' ('+f.phone+')').join(', ') : 'এখনো পরিবার যোগ করেন নাই।'; }
+
+// --- DOCTOR ER COMMON LEKHA ---
+const doctorShorthand = {
+  "1+0+1": "সকালে ১ টা + রাতে ১ টা - খাওয়ার পরে",
+  "1+1+1": "সকালে ১ টা + দুপুরে ১ টা + রাতে ১ টা",
+  "0+0+1": "শুধু রাতে ১ টা",
+  "1+0+0": "শুধু সকালে ১ টা",
+  "0+1+0": "শুধু দুপুরে ১ টা",
+  "1+1+0": "সকালে ১ টা + দুপুরে ১ টা",
+  "1/2+0+1/2": "সকালে আধা টা + রাতে আধা টা",
+  "sos": "প্রয়োজন হলে খাবেন - জ্বর / ব্যথা উঠলে",
+  "s.o.s": "প্রয়োজন হলে খাবেন",
+  "bd": "দিনে ২ বার - সকালে + রাতে",
+  "tds": "দিনে ৩ বার",
+  "od": "দিনে ১ বার",
+  "hs": "রাতে ঘুমের আগে",
+  "ac": "খাওয়ার আগে",
+  "pc": "খাওয়ার পরে",
+  "stat": "এখনই খাবেন - দেরি করবেন না",
+  "cont": "চালিয়ে যাবেন",
+  "tab": "ট্যাবলেট",
+  "cap": "ক্যাপসুল",
+  "syp": "সিরাপ",
+  "inj": "ইনজেকশন",
+  "drops": "ড্রপ",
+  "bdpc": "দিনে ২ বার খাওয়ার পরে"
+};
+function translateDoctorLekha(text){
+  let out = text;
+  for(let k in doctorShorthand){
+    if(out.toLowerCase().includes(k)){
+      out += " [" + doctorShorthand[k] + "]";
+    }
+  }
+  return out;
+}
+
+// --- GEMINI AI VISION ---
+const GEMINI_API_KEY = "PASTE_APNAR_GEMINI_API_KEY_EKHANE";
+async function readWithGemini(file){
+  if(!GEMINI_API_KEY || GEMINI_API_KEY.includes("PASTE")){ return null; }
+  try{
+    let base64 = await new Promise(res=>{ let r = new FileReader(); r.onload = ()=> res(r.result.split(',')[1]); r.readAsDataURL(file); });
+    let resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${GEMINI_API_KEY}`,{
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({ contents:[{ parts:[
+        {text:"Tumi ekjon Bangladeshi doctor er prescription porcho. Hater lekha theke oushodh er nam, dose, ar koi bela khabe (1+0+1 er moto) Bangla te likhe dao. Jodi na bujho, bolbe bujhi nai, andaje likhbe na."},
+        {inline_data:{mime_type:file.type, data:base64}}
+      ]}] })
+    });
+    let j = await resp.json();
+    return j.candidates?.[0]?.content?.parts?.[0]?.text || null;
+  }catch(e){ return null; }
+}
+
+// --- SCAN - CONFIRM NAI, DOCTOR NISHCHIT LIKHA ---
+async function scanPrescription(e){
+  let file=e.target.files[0]; if(!file) return;
+  document.getElementById('ocrStatus').innerText='পড়ছি... একটু দাঁড়ান ⏳';
+  try{
+    let geminiText = await readWithGemini(file);
+    let text = geminiText;
+    if(!text){
+      const r = await Tesseract.recognize(file, 'eng+ben');
+      text = r.data.text;
+    } else {
+      document.getElementById('ocrStatus').innerText = 'Gemini AI diye porlam! ✅ (Tesseract er cheye valo)';
+    }
+    if(!geminiText) document.getElementById('ocrStatus').innerText='পেয়ে গেছি! ✅';
+    document.getElementById('ocrBox').classList.remove('hidden');
+    document.getElementById('ocrBox').innerText = translateDoctorLekha(text.slice(0,800));
+    let lines=text.split('\n').filter(l=>l.trim().length>3).slice(0,5);
+    let safe = document.getElementById('safeBox');
+    safe.classList.remove('hidden');
+    safe.innerHTML = "🛡️ <b>সতর্কতা - Confirm er bodole:</b><br>AI ja porse, vul hote pare।<br>⚠️ <b>ঔষধ খাওয়ার আগে ডাক্তারের কাছ থেকে নিশ্চিত হয়ে নিন।</b><br><br><b>AI যা পড়েছে:</b><br>" + lines.map(l=>translateDoctorLekha(l)).join('<br>');
+    // Confirm chara direct save, kintu warning soho
+    lines.forEach(l=>{
+      let clean = translateDoctorLekha(l.trim());
+      medicines.push({name:clean, time:'ডাক্তারের লেখা অনুযায়ী - ডাক্তারের কাছ থেকে নিশ্চিত হয়ে নিন', done:false, owner: currentUser.phone});
+    });
+    saveData(); render();
+    alert('সেভ হয়ে গেছে ✅\n⚠️ ঔষধ খাওয়ার আগে ডাক্তারের কাছ থেকে নিশ্চিত হয়ে নিন। AI ভুল পড়তে পারে।');
+  }catch(err){ document.getElementById('ocrStatus').innerText='আবার ছবি তুলেন, আলোতে তুলেন'; }
+}
+function speakAll(){ let text="আপনার "+medicines.length+" টা ঔষধ আছে। "; medicines.forEach(m=>{ text+=m.name+", "+m.time+". "; }); let u=new SpeechSynthesisUtterance(text); u.lang='bn-BD'; speechSynthesis.speak(u); }
+function speakOne(text){ let u=new SpeechSynthesisUtterance(text); u.lang='bn-BD'; speechSynthesis.speak(u); }
+function speakReport(){ let t=reports.length? reports[reports.length-1].explain : "এখনো কোনো রিপোর্ট নাই"; speakOne(t); }
+function checkPrice(){
+  let raw = document.getElementById('priceCheck').value.trim();
+  let low = raw.toLowerCase();
+  let found = medicineDB.find(m => m.name.toLowerCase() === low || m.english.toLowerCase() === low || m.name.includes(raw) || m.english.toLowerCase().includes(low));
+  if(!found){
+    document.getElementById('priceResult').innerHTML = `<div class="result-box" style="background:#fffbeb;border:1px solid #f59e0b">এই ঔষধের দাম লিস্টে নাই। দোকানে প্যাকেটের MRP দেখে নিন।<br>⚠️ এই App e dam Anumanik, Official DGDA dam na.</div>`;
+    return;
+  }
+  let compHtml = found.companies.map(c => `• ${c.company}: ${c.price} টাকা (আনুমানিক)`).join('<br>');
+  let msg = `💰 <b>${found.name} (${found.english})</b><br>📊 <b>আনুমানিক দাম: ${found.avg_price} টাকা (${found.unit})</b><br>কাজ: ${found.use}<br><br>⚠️ <b>সতর্কতা: এই দাম Official DGDA MRP NA।</b> DGDA dam প্রতি ট্যাবলেট হিসেবে হয়, কোম্পানি ভেদে আলাদা হয়, সময়ে সময়ে বদলায়।<br>✅ কেনার আগে <b>প্যাকেটের MRP</b> দেখে নিবেন। MRP er beshi nile niben na।<br><br><b>৭ কোম্পানির আনুমানিক দাম:</b><br>${compHtml}<br><br>🔍 নকল চেক: প্যাকেটের বারকোড / ব্যাচ নম্বর দেখেন। প্যাকেট ছেঁড়া / তারিখ মুছা থাকলে নিবেন না।`;
+  document.getElementById('priceResult').innerHTML = `<div class="result-box" style="background:#fffbeb;border:1px solid #f59e0b">${msg}</div>`;
+}
+function setReminder(){ let t=document.getElementById('remTime').value; if(!t){ alert('সময় দেন'); return; } localStorage.setItem('pf_reminder',t); alert('রিমাইন্ডার লাগানো হয়েছে ⏰ - '+t+' টায় বাজবে।'); speakOne('আপনার ঔষধ খাওয়ার রিমাইন্ডার লাগানো হয়েছে'); }
+setInterval(()=>{ let r=localStorage.getItem('pf_reminder'); if(r){ let now=new Date().toTimeString().slice(0,5); if(now==r){ speakOne('এখন আপনার ঔষধ খাওয়ার সময় হয়েছে'); alert('⏰ এখন ঔষধ খাওয়ার সময়!'); localStorage.removeItem('pf_reminder'); } } },30000);
+function explainReport(name,val){ name=name.toLowerCase(); if(name.includes('hb')||name.includes('haemoglobin')||name.includes('এইচবি')){ if(val<10) return {color:'red', text:'🔴 রক্ত অনেক কম (এইচবি '+val+')! আজকেই ডাক্তারের কাছে যান।'}; if(val<12) return {color:'yellow', text:'🟡 রক্ত একটু কম (এইচবি '+val+')। ডাক্তারকে দেখান।'}; if(val<=16) return {color:'green', text:'🟢 রক্ত ঠিক আছে! (এইচবি '+val+')'}; return {color:'yellow', text:'🟡 রক্ত একটু বেশি।'}; } if(name.includes('sugar')||name.includes('glucose')||name.includes('সুগার')){ if(val<70) return {color:'red', text:'🔴 সুগার অনেক কম! মিষ্টি কিছু খান।'}; if(val<=140) return {color:'green', text:'🟢 সুগার ঠিক আছে! ('+val+')'}; if(val<=200) return {color:'yellow', text:'🟡 সুগার একটু বেশি। মিষ্টি কম খান।'}; return {color:'red', text:'🔴 সুগার অনেক বেশি! আজকেই ডাক্তারের কাছে যান।'}; } if(name.includes('creatinine')||name.includes('ক্রিয়েটিনিন')){ if(val<=1.2) return {color:'green', text:'🟢 কিডনি ঠিক আছে!'}; if(val<=1.5) return {color:'yellow', text:'🟡 কিডনি একটু চাপে আছে। পানি বেশি খান।'}; return {color:'red', text:'🔴 কিডনিতে সমস্যা হতে পারে! দেরি করবেন না।'}; } if(name.includes('wbc')){ if(val>=4000 && val<=11000) return {color:'green', text:'🟢 ডব্লিউবিসি ঠিক আছে!'}; return {color:'yellow', text:'🟡 ডব্লিউবিসি কম-বেশি। ডাক্তারকে দেখান।'}; } return {color:'yellow', text:'🟡 এই টেস্টটা ডাক্তারকে দেখান।'}; }
+function compareReport(newName, newVal){ let same = reports.filter(r => r.name.toLowerCase() === newName.toLowerCase()); if(same.length === 0) return "📊 এই টেস্টটা প্রথমবার দিলেন। পরের বার তুলনা করে দেখিয়ে দিবো।"; let ager = same[same.length - 1]; let diff = (parseFloat(newVal) - parseFloat(ager.value)).toFixed(2); let msg = `📊 <b>তুলনা - ${newName}</b><br>আগের বার: ${ager.value} (${ager.date})<br>এইবার: ${newVal}<br>`; if(parseFloat(newVal) < parseFloat(ager.value)){ msg += `⚠️ <b>কমেছে ${Math.abs(diff)} দিয়ে।</b> ${newName} কমতেছে, একটু যত্ন নিন, ডাক্তারকে দেখান।`; } else if(parseFloat(newVal) > parseFloat(ager.value)){ msg += `✅ <b>বেড়েছে ${diff} দিয়ে।</b> ${newName} বাড়তেছে - ভালো দিকে যাচ্ছে।`; } else { msg += `✅ <b>আগের মতোই আছে (${newVal})</b> - চিন্তার কিছু নাই।`; } return msg; }
+function showCompare(newName, newVal){ let box = document.getElementById('compareBox'); box.classList.remove('hidden'); box.innerHTML = compareReport(newName, newVal); speakOne(box.innerText); }
+function checkReportValue(){ let n=document.getElementById('testName').value.trim(), v=parseFloat(document.getElementById('testValue').value); if(!n||!v){ alert('টেস্টের নাম + মান লিখুন'); return; } let r=explainReport(n,v); let bg=r.color=='green'?'#f0fdf4':r.color=='red'?'#fef2f2':'#fffbeb'; document.getElementById('manualResult').innerHTML=`<div class="result-box" style="background:${bg};border:1px solid #ddd">${r.text}</div>`; showCompare(n, v); reports.push({name:n,value:v,explain:r.text,date:new Date().toLocaleDateString('bn-BD')}); saveData(); renderReports(); }
+async function scanReport(e){ let file=e.target.files[0]; if(!file) return; document.getElementById('reportStatus').innerText='রিপোর্ট পড়ছি... একটু দাঁড়ান ⏳'; try{ const {data:{text}} = await Tesseract.recognize(file, 'eng+ben'); document.getElementById('reportStatus').innerText='পেয়ে গেছি! ✅'; document.getElementById('reportBox').classList.remove('hidden'); document.getElementById('reportBox').innerText=text.slice(0,1000); let lines=text.split('\n'); let found=[]; lines.forEach(line=>{ let m=line.match(/(Hb|Sugar|Glucose|Creatinine|WBC)[^\d]*([\d.]+)/i); if(m){ let ex=explainReport(m[1], parseFloat(m[2])); found.push(`<div class="result-box" style="background:#fff;border:1px solid #ddd"><b>${m[1]} = ${m[2]}</b><br>${ex.text}</div>`); showCompare(m[1], m[2]); reports.push({name:m[1],value:m[2],explain:ex.text,date:new Date().toLocaleDateString('bn-BD')}); } }); document.getElementById('reportExplain').classList.remove('hidden'); document.getElementById('reportExplain').innerHTML=found.length?found.join(''):'<div class="result-box" style="background:#fffbeb">ছবিটা পরিষ্কার আসে নাই। আলোতে আবার তুলেন।</div>'; saveData(); renderReports(); }catch(err){ document.getElementById('reportStatus').innerText='আবার ছবি তুলেন'; } }
+function renderReports(){ let html=''; reports.slice().reverse().forEach(r=>{ html+=`<div class="card"><b>🧪 ${r.name} = ${r.value}</b><br><span>${r.date}</span><br><span>${r.explain}</span></div>`; }); if(!reports.length) html='<p style="color:#999;font-size:13px">এখনো কোনো রিপোর্ট নাই।</p>'; document.getElementById('reportList').innerHTML=html; }
+function addFamily(){ let ph=document.getElementById('familyPhone').value.trim(), rel=document.getElementById('familyRelation').value.trim()||'পরিবার'; if(!ph){ alert('পরিবারের ফোন নম্বর দেন'); return; } families.push({phone:ph, relation:rel}); document.getElementById('familyPhone').value=''; let famMeds=JSON.parse(localStorage.getItem('pf_meds_'+ph)||'[]'); famMeds.forEach(m=>{ if(!medicines.find(x=>x.name==m.name && x.owner==m.owner)) medicines.push(m); }); let famReports=JSON.parse(localStorage.getItem('pf_reports_'+ph)||'[]'); famReports.forEach(r=>{ reports.push(r); }); saveData(); render(); renderReports(); alert(rel+' কে যোগ করা হয়েছে ❤️'); }
+window.onload=()=>{ let c=JSON.parse(localStorage.getItem('pf_current')||'null'); if(c){ currentUser=c; showHome(); } };
+</script>
+</body>
+</html>
