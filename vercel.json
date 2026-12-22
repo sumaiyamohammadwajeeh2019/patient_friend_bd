@@ -1,6 +1,5 @@
 {
   "name": "রোগী বন্ধু - Patient Friend",
-  "short_name": "Rugi Bondhu",
   "description": "Prescription + Report Bujhiye Dibe - Developed by Alpha Agentic Engineers",
   "start_url": "/",
   "display": "standalone",
